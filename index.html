@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Central de Comunicação | Ambiente de Teste</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div>
+            <strong>Central</strong>
+            <span>de Comunicação</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" id="navList"></nav>
+
+        <div class="environment-box">
+          <span class="eyebrow">Ambiente</span>
+          <strong>TESTE</strong>
+          <small>WhatsApp desconectado, envios bloqueados e dados agregados.</small>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <span class="eyebrow">Central de Comunicação 180graus</span>
+            <h1>Painel operacional</h1>
+          </div>
+          <div class="status-strip" aria-label="Status do sistema">
+            <span class="status-pill warn" id="apiStatus">Consultando dados</span>
+            <span class="status-pill safe">Supabase validado</span>
+            <span class="status-pill safe">n8n conectado</span>
+            <span class="status-pill off" id="sendStatus">Envio bloqueado</span>
+          </div>
+        </header>
+
+        <section class="view is-active" id="view-overview" aria-labelledby="tab-overview">
+          <div class="section-heading">
+            <div>
+              <h2>Visão geral</h2>
+              <p>Métricas reais do ambiente de TESTE, sem dados pessoais.</p>
+            </div>
+            <button class="primary-action" type="button" id="simulateRefresh">Atualizar painel</button>
+          </div>
+
+          <div class="metric-grid" id="metricGrid"></div>
+
+          <div class="split-layout">
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Estado operacional</h3>
+                <span id="queueHealth" class="status-pill warn">consultando</span>
+              </div>
+              <div class="timeline" id="operationTimeline"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Próximas ações</h3>
+                <span class="status-pill info">caminho crítico</span>
+              </div>
+              <ul class="task-list" id="nextActions"></ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-workflows" aria-labelledby="tab-workflows">
+          <div class="section-heading">
+            <div>
+              <h2>Workflows n8n</h2>
+              <p>Status documentado dos workflows já validados.</p>
+            </div>
+          </div>
+
+          <div class="flow-canvas" id="workflowFlow" aria-label="Fluxograma dos workflows"></div>
+          <div class="workflow-grid" id="workflowCards"></div>
+        </section>
+
+        <section class="view" id="view-campaigns" aria-labelledby="tab-campaigns">
+          <div class="section-heading">
+            <div>
+              <h2>Onda 1 e opt-in</h2>
+              <p>Pré-checagem controlada, sem disparo real.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fluxo</th>
+                  <th>Tipo</th>
+                  <th>Status</th>
+                  <th>Elegíveis</th>
+                  <th>Enviados</th>
+                  <th>Observação</th>
+                </tr>
+              </thead>
+              <tbody id="campaignRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="view-clients" aria-labelledby="tab-clients">
+          <div class="section-heading">
+            <div>
+              <h2>Clientes e consentimento</h2>
+              <p>Resumo agregado da Onda 1, sem nomes ou telefones.</p>
+            </div>
+          </div>
+
+          <div class="split-layout">
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Situação da Onda 1</h3>
+              </div>
+              <div class="bar-list" id="consentBars"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Escopo validado</h3>
+                <span class="status-pill safe">dados reais</span>
+              </div>
+              <dl class="definition-list" id="scopeSummary"></dl>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-security" aria-labelledby="tab-security">
+          <div class="section-heading">
+            <div>
+              <h2>Segurança e auditoria</h2>
+              <p>Estado das travas de proteção e minimização de dados.</p>
+            </div>
+          </div>
+
+          <div class="security-grid" id="securityRules"></div>
+          <article class="panel">
+            <div class="panel-header">
+              <h3>Resumo técnico</h3>
+            </div>
+            <div class="log-list" id="logList"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
